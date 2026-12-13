@@ -13,8 +13,8 @@ const memories = [
   ["photo4.jpg","our memories","akuu banyak bangett ambil picturess disinii, berharapp kamuu selalu ingattt sama hal-hall kecill yang sudahh kita lakukann, bahagiaa selaluu sayangkuuu."],
   ["photo5.jpg","my roman empire","some stories stay on your mind. you'ree one of my favourite chapters babyyy."],
   ["photo6.jpg","still collecting","i love taking pictures of u babeee."],
-].map(([f,title,note]) => ({ image: "assets/photos/" + f, title, note }));
-const tracks = { intro:"assets/audio/my-moon-my-man.mp3", photos:"assets/audio/my-kind-of-woman.mp3", letter:"assets/audio/forever.mp3", map:"assets/audio/carnival.mp3" };
+].map(([f,title,note]) => ({ image: "assets/" + f, title, note }));
+const tracks = { intro:"assets/audio/my-kind-of-woman.mp3", photos:"assets/audio/my-kind-of-woman.mp3", letter:"assets/audio/forever.mp3", map:"assets/audio/forever.mp3" };
 // ========================================
 
 const $ = s => document.querySelector(s), app = $("#app"), sb = $("#soundButton");
@@ -23,7 +23,7 @@ let music = $("#bgm") || $("#backgroundMusic");
 if(!music){ music = document.createElement("audio"); music.loop = true; document.body.appendChild(music); }
 if(!window.confetti){ const sc = document.createElement("script"); sc.src = "https://cdnjs.cloudflare.com/ajax/libs/canvas-confetti/1.9.3/confetti.browser.min.js"; document.head.appendChild(sc); }
 function toast(t){ let d = $("#toast"); if(!d){ d = document.createElement("div"); d.id = "toast"; d.className = "toast"; document.body.appendChild(d); } d.textContent = t; d.style.opacity = 1; clearTimeout(d.t); d.t = setTimeout(() => d.style.opacity = 0, 6000); }
-const EXT = ["jpg","jpeg","png","webp","JPG","JPEG","PNG"], AEXT = ["mp3","m4a","wav","ogg","MP3"];
+const EXT = ["jpg","jpeg","png","webp","JPG","JPEG","PNG","jpg.jpeg","jpg.jpg","jpeg.jpg","png.png","jpg.png","png.jpg"], AEXT = ["mp3","m4a","wav","ogg","MP3","mp3.mp3","MP3.mp3"];
 window.nextExt = img => { const i = +img.dataset.e + 1; if(i < EXT.length){ img.dataset.e = i; img.src = `${img.dataset.b}.${EXT[i]}`; } else { img.remove(); toast("Foto tidak ditemukan: " + img.dataset.b + ".jpg"); } };
 let ai = 0, aBase = "";
 let firstCode = 0;
@@ -38,7 +38,7 @@ let sound = true, ac, cur = "", finished = false;
 const done = () => localStorage.getItem("mu_done") === "1";
 
 // ---- audio
-function play(n){ if(!sound||music.dataset.t===n) return; music.dataset.t=n; aBase=tracks[n].replace(/\.\w+$/,""); ai=0; music.src=tracks[n]; music.volume=.55; music.play().catch(()=>{}); }
+function play(n){ const t=tracks[n]; if(!sound||music.dataset.t===t) return; music.dataset.t=t; aBase=t.replace(/\.\w+$/,""); ai=0; music.src=t; music.volume=.55; music.play().catch(()=>{}); }
 sb.onclick = () => { sound=!sound; sb.textContent = sound?"♫ SOUND ON":"♫ SOUND OFF"; sound?music.play().catch(()=>{}):music.pause(); };
 function tone(f,d=.12,v=.08,type="sine",delay=0){
   if(!sound) return;
@@ -99,13 +99,13 @@ function countdown(){
   const t = setInterval(() => { n--; if(n>0){ $("#cd").textContent=n; tone(500+(3-n)*150,.1); } else { clearInterval(t); sparkle(); eits(); } }, 1000);
 }
 function eits(){
-  go(`<section class="page"><div class="ornament">✦ · ☾ · ✦</div><h1>eeeeits, <em>nungguin</em> yeee?</h1>
+  go(`<section class="page"><div class="ornament">✦ · ☾ · ✦</div><h1>eeeeits, <em>nungguin</em> yahhh?</h1>
   <p class="description">something special is orbiting your way...</p><p class="hint blink">CLICK ANYWHERE TO CONTINUE</p></section>`);
   waitClick(wkwk);
 }
 function wkwk(){
   tone(300,.1,.1,"square"); tone(400,.1,.1,"square",.1);
-  go(`<section class="page"><h1 class="wkwk"><em>WKWKWK.</em></h1><p class="description">berharapp muncul apa tuhh? blumm yee sabarrr.</p>
+  go(`<section class="page"><h1 class="wkwk"><em>WKWKWK.</em></h1><p class="description">berharapp muncul apa tuhh? blumm yahhh sabarrr.</p>
   <p class="hint blink">CLICK ANYWHERE TO CONTINUE</p></section>`);
   waitClick(flowers);
 }
@@ -242,7 +242,7 @@ function chapterPage(n){
   cur = "chapter-" + n;
   go(`<section class="page">${nav("chapter")}<div class="eyebrow">${fmt(c.date).toUpperCase()}</div><div class="ornament">✦ ☾ ✦</div><h1>Chapter <em>${n}.</em></h1>
   <p class="description">${c.text || "halaman ini sedang ditulis. Tunggu ya ✦"}</p>
-  <div class="chapter-content"><h2>A note from Nazwa</h2><p class="description">teruntuk kekasihku, Gibran.<br><br>${c.note || "..."}<br><br>dengan kasih,<br>Nazwa Shakila, perempuanmu. ✦</p></div>
+  <div class="chapter-content"><h2>A note from Shakila</h2><p class="description">Teruntuk kekasihku, Gibran.<br><br>${c.note || "..."}<br><br>dengan kasih,<br>Nazwa Shakila, perempuanmu. ✦</p></div>
   <button class="button" id="back">BACK TO CHAPTER MAP</button></section>`);
   party(); $("#back").onclick = () => location.hash = "map";
 }
